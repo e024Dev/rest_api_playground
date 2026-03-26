@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:http/http.dart';
+import 'package:rest_api_playground/src/pages/model/product_model.dart';
 import 'package:rest_api_playground/src/pages/product_detail_page.dart';
 
 class ProductsPage extends StatefulWidget {
@@ -35,20 +36,25 @@ class _ProductsPageState extends State<ProductsPage> {
           return ListView.builder(
             itemCount: products.length,
             itemBuilder: (context, index) {
-              return ListTile(
-                leading: CircleAvatar(
-                  backgroundImage: NetworkImage(products[index]['thumbnail']),
+              final product = ProductModel.fromJson(products[index]);
+              return Card.outlined(
+                margin: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                child: ListTile(
+                  leading: CircleAvatar(
+                    backgroundImage: NetworkImage(product.thumbnail),
+                  ),
+                  title: Text(products[index]['title']),
+                  subtitle: Text(product.brand!),
+                  trailing: Icon(Icons.arrow_forward),
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => ProductDetailPage(product: product),
+                      ),
+                    );
+                  },
                 ),
-                title: Text(products[index]['title']),
-                subtitle: Text(products[index]['brand'] ?? 'Sem Marca'),
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => ProductDetailPage(),
-                    ),
-                  );
-                },
               );
             },
           );
