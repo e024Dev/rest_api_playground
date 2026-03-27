@@ -6,10 +6,12 @@ import 'package:rest_api_playground/src/pages/model/product_model.dart';
 import 'package:rest_api_playground/src/pages/product_detail_page.dart';
 
 class ProductsPage extends StatefulWidget {
-  const ProductsPage({super.key});
+  const ProductsPage({super.key, required this.categoryUrl});
 
   @override
   State<ProductsPage> createState() => _ProductsPageState();
+
+  final String categoryUrl;
 }
 
 class _ProductsPageState extends State<ProductsPage> {
@@ -18,7 +20,7 @@ class _ProductsPageState extends State<ProductsPage> {
     return Scaffold(
       appBar: AppBar(title: Text('Products Catalog')),
       body: FutureBuilder(
-        future: get(Uri.parse('https://dummyjson.com/products')),
+        future: get(Uri.parse(widget.categoryUrl)),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(child: CircularProgressIndicator());
@@ -41,7 +43,7 @@ class _ProductsPageState extends State<ProductsPage> {
                 margin: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 child: ListTile(
                   leading: CircleAvatar(
-                    backgroundImage: NetworkImage(product.thumbnail),
+                    backgroundImage: NetworkImage(product.thumbnail,),
                   ),
                   title: Text(products[index]['title']),
                   subtitle: Text(product.brand!),

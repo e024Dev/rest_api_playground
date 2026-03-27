@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:rest_api_playground/src/pages/categories_page.dart';
 import 'package:rest_api_playground/src/pages/product_page.dart';
 
 class App extends StatelessWidget {
@@ -6,8 +7,8 @@ class App extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: ProductsPage()
+    return MaterialApp(
+      home: CategoriesPage()
     );
   }
 }
