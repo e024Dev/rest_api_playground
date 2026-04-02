@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:http/http.dart';
-import 'package:rest_api_playground/src/pages/product_detail_page.dart';
 import 'package:rest_api_playground/src/pages/product_page.dart';
 
 class CategoriesPage extends StatelessWidget {
